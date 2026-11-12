@@ -9,3 +9,5 @@ const conectarBD = async () => {
         throw error;
     }
 }
+
+export default conectarBD;
