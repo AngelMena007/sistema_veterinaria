@@ -9,7 +9,7 @@ const usuarioSchema = mongoose.Schema({
         minlength: 3
     }, 
 
-    email: {
+    correo: {
         type: String,
         required: true,
         unique: true,
