@@ -51,6 +51,21 @@ const usuarioSchema = new mongoose.Schema(
     estado: {
       type: Boolean,
       default: true
+    }, 
+
+    correoConfirmado: {
+      type: Boolean,
+      default: false
+    },
+
+    tokenConfirmacion: {
+      type: String,
+      select: false
+    },
+
+    tokenConfirmacionExpira: {
+      type: Date,
+      select: false
     }
   },
   {

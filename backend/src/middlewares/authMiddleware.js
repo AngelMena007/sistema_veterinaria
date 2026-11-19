@@ -11,7 +11,7 @@ const verificarToken = async (req, res, next) => {
             })
         }
 
-        const token = authorization.split("")[1]
+        const token = authorization.split(" ")[1]
 
         const decoded = jwt.verify(
             token,
