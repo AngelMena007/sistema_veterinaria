@@ -2,7 +2,8 @@ import express from "express"
 import {
     registrarUsuario,
     iniciarSesion,
-    obtenerPerfil
+    obtenerPerfil,
+    confirmarCuenta
 } from '../controllers/authController.js'
 
 import verificarToken from "../middlewares/authMiddleware.js";
@@ -12,6 +13,7 @@ const router = express.Router();
 
 router.post('/register', registrarUsuario)
 router.post('/login', iniciarSesion)
+router.post("/confirm/:token", confirmarCuenta)
 
 router.get('/perfil', verificarToken, obtenerPerfil)
 router.get(
