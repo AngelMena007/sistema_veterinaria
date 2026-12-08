@@ -203,6 +203,7 @@ const obtenerPerfil = async (req, res) => {
   });
 };
 
+
 const confirmarCuenta = async (req, res) => {
   try {
     const { token } = req.params;
@@ -236,7 +237,7 @@ const confirmarCuenta = async (req, res) => {
         }
       },
       {
-        new: true,
+        returnDocument: 'after',
         runValidators: true
       }
     );
