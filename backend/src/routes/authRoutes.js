@@ -3,7 +3,8 @@ import {
     registrarUsuario,
     iniciarSesion,
     obtenerPerfil,
-    confirmarCuenta
+    confirmarCuenta,
+    acutalizarPerfil
 } from '../controllers/authController.js'
 
 import verificarToken from "../middlewares/authMiddleware.js";
@@ -138,6 +139,9 @@ router.post('/login', iniciarSesion)
 router.post("/confirm/:token", confirmarCuenta)
 
 router.get('/perfil', verificarToken, obtenerPerfil)
+
+router.patch("/perfil", verificarToken, acutalizarPerfil)
+
 router.get(
     '/admin',
     verificarToken,

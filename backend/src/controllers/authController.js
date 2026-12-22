@@ -203,6 +203,72 @@ const obtenerPerfil = async (req, res) => {
   });
 };
 
+// NUEVO: Actualizar el perfil del usuario autenticado
+const acutalizarPerfil = async (req, res) => {
+  try {
+    const {nombre, apellido, direccion, celular} = req.body
+    const campos = { nombre, apellido, direccion, celular}
+    const datosValidos = Object.values(campos).every(
+      valor =>
+        typeof valor === "string" &&
+      valor.trim() !== ""
+    )
+    if(!datosValidos) {
+      return res.status(400).json({
+        mensaje: "Todos los campos son obligatorios"
+      })
+    }
+
+    const usuario = await Usuario.findByIdAndUpdate(
+      req.usuario._id,
+      {
+        $set: {
+          nombre,
+          apellido,
+          direccion,
+          celular
+        }
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    )
+
+    if (!usuario) {
+      return res.status(404).json({
+        mensaje: "Usuario no encontrado"
+      })
+    }
+
+    return res.status(200).json({
+      mensaje: "Perfil actualizado correctamente",
+      usuario: {
+        id: usuario._id,
+        nombre: usuario.nombre,
+        apellido: usuario.apellido,
+        direccion: usuario.direccion,
+        celular: usuario.celular,
+        correo: usuario.correo,
+        rol: usuario.rol,
+        estado: usuario.estado
+      }
+    })
+
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        mensaje: error.message
+      })
+    }
+
+    console.error("Error al actualizar perfil: ", error)
+
+    return res.status(500).json({
+      mensaje: "Error al actualizar el perfil"
+    })
+  }
+}
 
 const confirmarCuenta = async (req, res) => {
   try {
@@ -266,5 +332,6 @@ export {
   registrarUsuario,
   iniciarSesion,
   obtenerPerfil,
-  confirmarCuenta
+  confirmarCuenta,
+  acutalizarPerfil
 };
